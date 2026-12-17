@@ -7,6 +7,23 @@
   const topics = new Map();
   const de = document.documentElement.lang === 'de';
   const siteTitle = document.title;
+  const picker = document.querySelector('.top .test-picker');
+  const menuLinks = document.querySelectorAll('.top a[href^="#"]:not(.logo)');
+
+  // Native disclosure handles Enter/Space. Keep ordinary links and Tab order.
+  document.addEventListener('click', event => {
+    if (!picker.open) return;
+    if (!picker.contains(event.target) || event.target.closest('a')) picker.open = false;
+  });
+  document.addEventListener('focusin', event => {
+    if (!picker.contains(event.target)) picker.open = false;
+  });
+  picker.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && picker.open) {
+      picker.open = false;
+      picker.querySelector('summary').focus();
+    }
+  });
 
   // Each test starts with a .sub heading and continues up to the next heading.
   let topic = watermark;
@@ -33,7 +50,7 @@
   tests.className = 'row';
   for (const start of new Set(topics.values())) {
     if (start === watermark) continue;
-    const label = document.querySelector('.top a[href="#' + start.id + '"]').textContent;
+    const label = byId('name-' + start.id).textContent;
     tests.append(link(start.id, label));
   }
   watermark.querySelector('.three').after(tests);
@@ -45,6 +62,7 @@
   }
 
   function showTopic(event) {
+    picker.open = false;
     const target = byId(location.hash.slice(1)) || home;
     const section = target.closest('section, #start') || home;
     let current = section;
@@ -56,6 +74,11 @@
     }
     for (const [block, start] of topics) block.hidden = start !== current;
     for (const a of document.querySelectorAll('.lang a')) a.hash = location.hash;
+    const selected = current === home ? choices : current;
+    for (const a of menuLinks) {
+      if (a.hash === '#' + selected.id) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    }
 
     const title = current.querySelector('h1,h2,h3');
     document.title = current === home ? siteTitle : title.firstChild.textContent.trim() + ' · ' + siteTitle;

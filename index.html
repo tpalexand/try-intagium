@@ -35,6 +35,7 @@ button:hover,.button:hover{background:var(--brand-hover);border-color:var(--bran
 [hidden]{display:none!important}
 </style>
 <script defer src="navigation.js"></script>
+<link rel="stylesheet" href="menu.css">
 </head>
 <body>
 
@@ -49,7 +50,6 @@ button:hover,.button:hover{background:var(--brand-hover);border-color:var(--bran
 .top nav a{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-decoration:none}
 .top nav a:hover{color:var(--fg)}
 .lang{display:inline-flex;border:1px solid var(--line)}
-@media (max-width:52rem){.top nav>a:not(.cta):not(.main){display:none}}
 .top nav a.main{color:var(--fg)}
 .top nav a.cta{color:var(--signal);border-bottom:1px solid var(--signal)}
 .top nav .lang a{padding:.15rem .5rem;color:var(--mute)}
@@ -57,7 +57,43 @@ button:hover,.button:hover{background:var(--brand-hover);border-color:var(--bran
 </style>
 <div class="top"><div class="wrap">
   <a class="logo" href="#start" aria-label="INTAGIUM, to the top"><span class="logo-mark"></span><span class="logo-word"></span></a>
-  <nav aria-label="Sections"><a href="#watermark">Virtual Watermark</a><a href="#pdf">PDF test</a><a href="#store">Test store</a><a href="#paper">Research paper</a><a href="#own">Your text</a><a href="#access">Signed access</a><a href="#limits">What it stops</a><a class="main" href="https://www.intagium.com">intagium.com ↗</a><a class="cta" href="https://www.intagium.com/contact">Book a call</a><span class="lang" aria-label="Language"><a href="index.html" lang="en" aria-current="true">EN</a><a href="de/index.html" lang="de" hreflang="de">DE</a></span></nav>
+  <nav aria-label="Sections">
+    <details class="test-picker">
+      <summary>
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M1 1h5.5v5.5H1zM9.5 1H15v5.5H9.5zM1 9.5h5.5V15H1zM9.5 9.5H15V15H9.5z"/>
+        </svg>
+        <span class="picker-label">Choose a test</span><span class="picker-short">Tests</span>
+      </summary>
+      <div class="test-menu">
+        <div class="test-options">
+          <a href="#pdf" aria-labelledby="name-pdf" aria-describedby="hint-pdf">
+            <span id="name-pdf">PDF test</span><small id="hint-pdf">Compare protected and plain PDFs</small>
+          </a>
+          <a href="#store" aria-labelledby="name-store" aria-describedby="hint-store">
+            <span id="name-store">Test store</span><small id="hint-store">Run the scraper on a sample shop</small>
+          </a>
+          <a href="#paper" aria-labelledby="name-paper" aria-describedby="hint-paper">
+            <span id="name-paper">Research paper</span><small id="hint-paper">Check a research paper’s signature</small>
+          </a>
+          <a href="#access" aria-labelledby="name-access" aria-describedby="hint-access">
+            <span id="name-access">Signed access</span><small id="hint-access">See who can read each clause</small>
+          </a>
+          <a href="#own" aria-labelledby="name-own" aria-describedby="hint-own">
+            <span id="name-own">Your text</span><small id="hint-own">Try copying your own text</small>
+          </a>
+        </div>
+        <div class="test-links">
+          <a href="#tests">All tests</a>
+          <a href="#watermark">Virtual Watermark</a><a href="#limits">What it stops</a>
+          <a class="main" href="https://www.intagium.com">intagium.com ↗</a><a class="cta" href="https://www.intagium.com/contact">Book a call</a>
+        </div>
+      </div>
+    </details>
+    <a href="#watermark">Virtual Watermark</a><a href="#limits">What it stops</a>
+    <a class="main" href="https://www.intagium.com">intagium.com ↗</a><a class="cta" href="https://www.intagium.com/contact">Book a call</a>
+    <span class="lang" aria-label="Language"><a href="index.html" lang="en" aria-current="true">EN</a><a href="de/index.html" lang="de" hreflang="de">DE</a></span>
+  </nav>
 </div></div>
 
 <style>
