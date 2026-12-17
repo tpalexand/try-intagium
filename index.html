@@ -48,14 +48,14 @@ button:hover,.button:hover{background:var(--brand-hover);border-color:var(--bran
 </style>
 <div class="top"><div class="wrap">
   <a class="logo" href="#start" aria-label="INTAGIUM, to the top"><span class="logo-mark"></span><span class="logo-word"></span></a>
-  <nav aria-label="Sections"><a href="#watermark">Virtual Watermark</a><a href="#pdf">PDF test</a><a href="#store">Test store</a><a href="#access">Signed access</a><a href="#limits">What it stops</a></nav>
+  <nav aria-label="Sections"><a href="#watermark">Virtual Watermark</a><a href="#pdf">PDF test</a><a href="#store">Test store</a><a href="#paper">Research paper</a><a href="#access">Signed access</a><a href="#limits">What it stops</a></nav>
 </div></div>
 
 <style>
 .hero{padding:3.5rem 0 3rem;display:grid;gap:1.1rem}
 .hero h1{font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.05;max-width:16ch}
 .lead{color:var(--mute);max-width:60ch;font-size:1.1rem}
-.jump{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));margin-top:1rem}
+.jump{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));margin-top:1rem}
 .jump a{background:var(--ink);padding:1.25rem 1rem;display:grid;gap:.4rem;text-decoration:none;color:var(--fg)}
 .jump a:hover{background:var(--panel)}
 .jump strong{font-weight:500;font-size:1.15rem}
@@ -69,7 +69,8 @@ button:hover,.button:hover{background:var(--brand-hover);border-color:var(--bran
   <div class="jump">
     <a href="#pdf"><em>Virtual Watermark · Test 1</em><strong>PDF test</strong><span>A contract you can read normally. Copy the penalty clause out of it and see what arrives.</span></a>
     <a href="#store"><em>Virtual Watermark · Test 2</em><strong>Anti-scraper test store</strong><span>A shop whose prices and stock levels are on screen but not in the page text.</span></a>
-    <a href="#access"><em>Signed access · Test 3</em><strong>One document, different eyes</strong><span>Send one contract. Each person opens only the parts meant for them.</span></a>
+    <a href="#paper"><em>Virtual Watermark · Test 3</em><strong>Research paper</strong><span>A published paper that cannot be copied out, signed by its author against plagiarism.</span></a>
+    <a href="#access"><em>Signed access</em><strong>One document, different eyes</strong><span>Send one contract. Each person opens only the parts meant for them.</span></a>
     <a href="#limits"><em>Straight answers</em><strong>What it stops, and what not</strong><span>What this one layer holds against, and how it fits into a layered security strategy.</span></a>
   </div>
 </header>
@@ -104,7 +105,7 @@ textarea{min-height:5rem;resize:vertical}
   <div class="head">
     <p class="eyebrow">Test section</p>
     <h2>Virtual Watermark</h2>
-    <p>Virtual Watermark keeps text readable for people and unusable for programs that collect it. Two tests show it at work: in a PDF document and in an online shop.</p>
+    <p>Virtual Watermark keeps text readable for people and unusable for programs that collect it. Three tests show it at work: in a contract, in an online shop and in a research paper.</p>
   </div>
   <div class="sub" id="pdf">
     <p class="eyebrow">Test 1</p>
@@ -116,6 +117,10 @@ textarea{min-height:5rem;resize:vertical}
     <div class="col">
       <h4>What you read</h4>
       <img class="sheet" src="samples/nda-protected.png" width="992" height="1189" alt="First page of the protected non-disclosure agreement. All text, including the penalty and the purchase price, is clearly readable.">
+      <div class="row">
+        <a class="button" href="samples/nda-protected.pdf" download>Download the protected PDF</a>
+        <a class="button quiet" href="samples/nda-plain.pdf" download>Same document, unprotected</a>
+      </div>
       <p class="hint" id="wm-size"></p>
     </div>
     <div class="col">
@@ -127,6 +132,16 @@ textarea{min-height:5rem;resize:vertical}
       <pre class="prog" id="wm-text" tabindex="0"></pre>
       <p class="hint">Text extraction with a standard PDF library, output unchanged. Headings and open text come out as written. The protected passages do not.</p>
     </div>
+  </div>
+  <div class="try">
+    <h3>Try it with your own tools</h3>
+    <ol>
+      <li>Download the protected PDF and open it in the reader you normally use.</li>
+      <li>Select the contractual penalty and copy it.</li>
+      <li>Paste it below, into a chat with an AI assistant, or into a spreadsheet.</li>
+    </ol>
+    <label class="hint" for="wm-paste">Paste here</label>
+    <textarea id="wm-paste" spellcheck="false" placeholder="Paste what you copied from the PDF"></textarea>
   </div>
 
 <style>
@@ -300,6 +315,57 @@ tr:last-child td{border-bottom:0}
     </div>
   </div>
   <p class="hint">“Reload the page” switches between three deliveries prepared for this test site. In production every page view gets stand-ins and a font of its own, so what a scraper learned from one page is useless on the next. The shop's own search and filters keep working because they use the open product data.</p>
+  <style>
+  #pp-result{font-family:var(--mono);font-size:.8rem;line-height:1.5;border-left:3px solid var(--line);padding-left:.7rem;color:var(--mute);min-height:2.4em}
+  #pp-result[data-state="ok"]{color:var(--fg);border-color:var(--signal)}
+  #pp-result[data-state="no"]{color:var(--fg);border-color:var(--threat)}
+  .sigcard{border:1px solid var(--line);padding:1.1rem 1rem;display:grid;gap:.8rem}
+  .sigcard dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem .9rem;font-size:.9rem}
+  .sigcard dt{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding-top:.2rem}
+  .sigcard dd{margin:0}
+  </style>
+  <div class="sub" id="paper">
+    <p class="eyebrow">Test 3</p>
+    <h3>Research paper</h3>
+    <p class="big">Publish your work. Keep it from being lifted.</p>
+    <p>This paper can be read by anyone. Its abstract, method, results and conclusion cannot be copied out or harvested by a program, and its author's signature proves who wrote it and that nothing was changed.</p>
+    <p><span class="tag">Made with INTAGIUM's own library</span> <span class="tag">Invented paper, authors and results</span></p>
+  </div>
+  <div class="pair">
+    <div class="col">
+      <h4>What a reader sees</h4>
+      <img class="sheet" src="samples/paper-protected.png" width="992" height="1163" alt="First page of the protected research paper. Title, abstract, method, results table and conclusion are clearly readable.">
+      <div class="row"><a class="button" href="samples/paper-protected.pdf" download>Download the paper</a></div>
+    </div>
+    <div class="col">
+      <h4>What copy and paste, a scraper or an AI tool gets</h4>
+      <div class="tabs" role="group" aria-label="Which file">
+        <button type="button" id="pp-prot" aria-pressed="true">This paper</button>
+        <button type="button" id="pp-plain" aria-pressed="false">The same paper, unprotected</button>
+      </div>
+      <pre class="prog" id="pp-text" tabindex="0"></pre>
+      <div class="sigcard">
+        <h4>Signed by its author</h4>
+        <dl><dt>Author</dt><dd>Lena Vogt (invented)</dd><dt>Signed</dt><dd>17 December 2026</dd><dt>Method</dt><dd>ML-DSA-65, a post-quantum signature</dd></dl>
+        <div class="row"><button type="button" id="pp-check">Check the signature</button><button type="button" class="quiet" id="pp-forge">Check a forged copy</button></div>
+        <div id="pp-result" role="status">Not checked yet. The check runs in your browser against the PDF file itself.</div>
+      </div>
+    </div>
+  </div>
+  <div class="three">
+    <div><em>Why it matters</em><strong>Copy and paste gives nothing</strong><span>The quickest route to plagiarism is closed. Whoever wants your text has to retype it.</span></div>
+    <div><em>Why it matters</em><strong>Not harvested by machines</strong><span>Scrapers, paraphrasing tools and AI crawlers that read the file get scrambled text instead of your findings.</span></div>
+    <div><em>Why it matters</em><strong>Proof of who wrote it</strong><span>The signature ties the exact file to its author. A copy under another name, or with changed results, fails the check.</span></div>
+  </div>
+  <details class="deep">
+    <summary><span>Go deeper: check a file yourself, and the limits</span><small>Your own download, what the protection does not stop, plagiarism checkers</small></summary>
+    <div class="head">
+      <p>Download the paper, then choose the file here. The page computes its fingerprint and checks the author's signature. Try it again with any other PDF: it fails.</p>
+      <p><label class="hint" for="pp-file">Choose a PDF file to check</label><br><input type="file" id="pp-file" accept="application/pdf,.pdf"></p>
+      <p>What this does not stop: someone can still retype the paper or photograph it and run text recognition. That takes real effort per page, and the signed original still proves who published first only if the signing date is confirmed by an independent time-stamping service; in this demo the date is the author's own statement.</p>
+      <p>Legitimate plagiarism checkers meet the same scrambled text. With signed access, a journal or university can be given a key that opens the paper for its checker.</p>
+    </div>
+  </details>
 </div></section>
 
 <style>
@@ -483,6 +549,7 @@ tr:last-child td{border-bottom:0}
 
 <script src="pqc.js"></script>
 <script src="access.js"></script>
+<script src="paper.js"></script>
 <script>
 (function(){
   var D = {"lief":[{"f":"s2a9b85f6","t":["nbmd2#","SLW aJ YDfwH","TZ=z^ Kl O Uf~HKle AQ0Y","gNVyKJR xvcC _v Odk Gf p@o FP","nOb@75","mp Kl 3GhwH","Tu4zY =J p Uh~H4JR AV0Y","_V43Nr xVcNX 2 *i1q Zh1C3","nSSdmI","8J1t 7 yNxD","TZ=z3 =l Lk Uf~H4Ee Av0Y","_Q43Nr xvcNX 2 *h1G ZiyN^","nbS@W#","52 aJ ^GfwH","gZ4z^ aJ m Ui~HKEe Av03","jyQq xvwCX L2 66 qu4cH","nkkdpI","LoL =l 3Dhw`","gZ=s^ =l O Ui~H4Ee rQ03","j1vG xVwNX kI P6 GZ4c`","nk@p5","WBo#I =l ^GhcH","guasY DhrQ0","W P6X j9M ciPz1aVJG R~vrN","nodm5","bBbSI aE Yqfw`","gu4zY DhrV0","W PPX j9M wf6zyKvlD e~vrN","nL@25","8l1t WS 1CxD","Tuas3 KJ k Ui~`aER rV0Y","o PPB 7I TZh~N M"],"schrift":8576,"text":492},{"f":"sc348a17c","t":["_OuUeD","qOA FE kxsd^","SnFpJ lK 4 r8R^lLm @9`k","#*=ClKa 7=v* P9 4UM Qs ZX4 gc","_6VXyY","uZ lK JQ8d^","Snjpk FL Z rsR^FEm @9`J","P=FJ*@ 79vbo e f5CQ tsCb~","_qqUuD","BKC` y Wb7x","#nHpk HK OM rsRhjEm z9`J","P9H~bz 7=v*o e fsCQ tsCbk","_OqXAT","Ye HE ~Qsdh","Snjw~ FE u rsRhFEa @9`~","GW=I 72d*i Oe 33 QtHvh","_AMUZD","V4V jL ~Isd^","#tlw~ jK 4 rsRhFEm z=`k","GC=I 72dbi MD cc QnHvh","_MUZY","Mi4DD lE ~I5d^","Snlp~ x8z21","A 33o GN0 v5cwCF9KI mR9@b","_6XuY","VoOqT lE Jx8dh","#nHpJ I5z=`","M c3o GN0 d5cpCF2LI mR=@b","_VXeY","BKC1 Mq Wb7I","#tHwJ HL A rsRhjKa z9`~","6 33o yT #n5Rb 0"],"schrift":8544,"text":492},{"f":"s8add2b6e","t":["gEW=Vx","4El 2b a7h95","T*1za `j _ UABQ`jy fILa","TJIn`jc uDGd pR _ir 7Y C=_ o3","gwEiqM","WC 1j eHAG5","TN18e 16 C UYBQ1by ~IL@","pR2ad~ uD9dX V mAn7 NYnJ@","g44iWt","PbnO q ^duZ","TN28a `b vr UYBQ#jy ~IO@","pR1aJf uI9JK V mA^H NA^J@","gE4=lx","MV 1b @7YG5","TN18e 26 W UABQ`by ~ROe","SnD7 uR9dK EV 3s Z*`9Q","grriCt","vwv 26 @7Y9Q","F*18a 26 _ UhBQ#6c fRLa","S^DZ uIGJK rx 33 HN`9Q","gl=CM","rK_tt `b @7hG5","TN1za ZY~DO","l 3sX S0k GA3zn`Ib7 yBI~J","gwiWM","vXv4x 1j e7YG5","F*`za ZA~DL","r 3sX S0k Ghsz^`Dj7 cBRfd","gE=VM","Pb^L r4 nduH","F*#8@ 2b l UABQ`6y ~DOe","_ s3K qt T*ABd k"],"schrift":8520,"text":492}],"klar":509,"wm":{"prot":"Mutual Non-Disclosure Agreement\nbetween Nordkant Fittings GmbH, Hafenstrasse 12, 24103 Kiel (Nordkant) and Albrecht\nAnlagenbau AG, Werkweg 4, 01067 Dresden (Albrecht), together the Parties. Both companies\nare invented for this demonstration.\n1. Purpose\nThe Parties intend to exchange conﬁdential information in order to evaluate \n.\n2. Conﬁdentiality\nEach Party shall keep the other Party's conﬁdential information secret, use it for the Purpose\nonly and disclose it only to employees and advisers who need to know it and are bound by\nequivalent obligations.\n3. Term\nThis Agreement enters into force on signature. The obligations under clause 2 continue for \n.\n4. Contractual penalty\nFor each culpable breach of clause 2 the breaching Party shall pay the other Party a\ncontractual penalty of \n. Claims for further\ndamages remain unaﬀected.\n5. Key terms\nTerm\nAgreed\nIndicative purchase price\nExclusivity\nGoverning law\nGerman law\nPlace of jurisdiction\nDresden\nSigned for both Parties by their authorised representatives.\nm\nW\nthFCtea BaPSJcoEqtwuNgisDgkdiJteidIRoRnhc FVoNfB\nZtdRhI Zde AgqlREbVZErByem\nYchNDGtFvOPuQaflPSRvFDe hkbuIdwsI iJKhjnecSsJSPsHbXyzyr tNUojHrdxUedrkCaKAnkYQft,TypjTrGyVEojblpgeLcPtkpnrmVnam\nva Oep BKf fm\norQem\nen iowvrXanCZnO\ngafim\nikvl teZ\nyivIeZVaWhrRsTg fKafVvFtum\nekrDadtvPHheqg rBeEnHJdI qoQfyXtjhSQm\ne zrnm\nehFgf oar YLtjFiUnaQtRilzowoJnRXsv\nnEdXUx Rjp 2sH5jeq0WKx,0CbxA00RY,noidZan nwtobStVePaRylt NanW\nof m\nYF poOLrQem\nWjtlvhOhBaAxn PVEM\nuUlR 1zvvi,N5Yip0nC0,zo0XVKT00W\ne\nicEXUGROp M\ny1BM\n8.m\ntaD4 m\nDu ihXNqlltXsM\nioipqW\nnt,ZsJsbut bgbdjaheMcoGYpt DtoTZ xNdrxueuj edhKiRlxUXingpGeCI EnCTcseW\na\niublnW\natjJilYJky31PMYM\nwW\nHajPrNcThZI 2eoN0OM\n2i t7C","plain":"Mutual Non-Disclosure Agreement\nbetween Nordkant Fittings GmbH, Hafenstrasse 12, 24103 Kiel (Nordkant) and Albrecht\nAnlagenbau AG, Werkweg 4, 01067 Dresden (Albrecht), together the Parties. Both companies\nare invented for this demonstration.\n1. Purpose\nThe Parties intend to exchange conﬁdential information in order to evaluate the acquisition of\nthe Albrecht valve business by Nordkant, project name Kormoran.\n2. Conﬁdentiality\nEach Party shall keep the other Party's conﬁdential information secret, use it for the Purpose\nonly and disclose it only to employees and advisers who need to know it and are bound by\nequivalent obligations.\n3. Term\nThis Agreement enters into force on signature. The obligations under clause 2 continue for\nﬁve years after the end of the negotiations.\n4. Contractual penalty\nFor each culpable breach of clause 2 the breaching Party shall pay the other Party a\ncontractual penalty of EUR 250,000, in total no more than EUR 1,500,000. Claims for further\ndamages remain unaﬀected.\n5. Key terms\nTerm\nAgreed\nIndicative purchase price\nEUR 18.4 million, subject to due diligence\nExclusivity\nuntil 31 March 2027\nGoverning law\nGerman law\nPlace of jurisdiction\nDresden\nSigned for both Parties by their authorised representatives.","kb":73,"kbplain":99,"name":"INTAGIUM-Verfahren (intagium-ai-export, über intagium-kern-aufruf 0.2.0)","weg":"seite"}};
