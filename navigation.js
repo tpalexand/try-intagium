@@ -33,6 +33,9 @@
     topics.set(block, topic);
   }
 
+  // Use only the heading text, excluding the appended copy-link button.
+  const headingText = heading => heading.firstChild.textContent.trim();
+
   function link(id, text) {
     const a = document.createElement('a');
     a.href = '#' + id;
@@ -50,7 +53,7 @@
   tests.className = 'row';
   for (const start of new Set(topics.values())) {
     if (start === watermark) continue;
-    const label = byId('name-' + start.id).textContent;
+    const label = headingText(start.querySelector('h3'));
     tests.append(link(start.id, label));
   }
   watermark.querySelector('.three').after(tests);
@@ -81,7 +84,7 @@
     }
 
     const title = current.querySelector('h1,h2,h3');
-    document.title = current === home ? siteTitle : title.firstChild.textContent.trim() + ' · ' + siteTitle;
+    document.title = current === home ? siteTitle : headingText(title) + ' · ' + siteTitle;
     if (event) {
       const focus = target === choices ? choices.querySelector('a') : title;
       if (focus === title) title.tabIndex = -1;
