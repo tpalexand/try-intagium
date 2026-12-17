@@ -90,7 +90,9 @@
     if (target === choices) {
       alignBelowHeader(choices.previousElementSibling);
     } else if (target === byId('results')) {
+      // A direct results link requests both the run and the jump to the table.
       byId('scrape').click();
+      alignBelowHeader(target);
     } else if (target !== current && section.contains(target)) {
       const details = target.closest('details');
       if (details) details.open = true;
@@ -100,14 +102,6 @@
     }
   }
 
-  // Put the existing table directly below the controls after the original scraper runs.
-  const run = byId('scrape');
-  const controls = run.closest('.controls');
-  const report = byId('results').closest('.pair');
-  run.addEventListener('click', () => {
-    if (controls.nextElementSibling !== report) controls.after(report);
-    alignBelowHeader(controls);
-  });
   window.addEventListener('hashchange', showTopic);
   showTopic();
 })();

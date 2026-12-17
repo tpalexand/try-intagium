@@ -68,19 +68,19 @@ button:hover,.button:hover{background:var(--brand-hover);border-color:var(--bran
       <div class="test-menu">
         <div class="test-options">
           <a href="#pdf" aria-labelledby="name-pdf" aria-describedby="hint-pdf">
-            <span id="name-pdf">PDF-Test</span><small id="hint-pdf">Geschützte und normale PDF vergleichen</small>
+            <span id="name-pdf">PDF-Textextraktion</span><small id="hint-pdf">Ausgelesenen Text aus zwei PDFs vergleichen</small>
           </a>
           <a href="#store" aria-labelledby="name-store" aria-describedby="hint-store">
-            <span id="name-store">Testshop</span><small id="hint-store">Den Scraper im Testshop starten</small>
+            <span id="name-store">Web-Scraping-Test</span><small id="hint-store">Den Scraper im Testshop starten</small>
           </a>
           <a href="#paper" aria-labelledby="name-paper" aria-describedby="hint-paper">
-            <span id="name-paper">Fachartikel</span><small id="hint-paper">Die Signatur eines Fachartikels prüfen</small>
+            <span id="name-paper">Schutz vor Plagiaten</span><small id="hint-paper">Text kopieren und die Signatur prüfen</small>
           </a>
           <a href="#access" aria-labelledby="name-access" aria-describedby="hint-access">
-            <span id="name-access">Signierter Zugriff</span><small id="hint-access">Leserechte für einzelne Klauseln prüfen</small>
+            <span id="name-access">Dynamische PQC-Zugriffsrechte</span><small id="hint-access">Lese- und Schreibrechte je Klausel ändern</small>
           </a>
           <a href="#own" aria-labelledby="name-own" aria-describedby="hint-own">
-            <span id="name-own">Ihr Text</span><small id="hint-own">Eigenen Text einfügen und kopieren</small>
+            <span id="name-own">Kopieren und Einfügen</span><small id="hint-own">Mit eigenem Text die Zwischenablage testen</small>
           </a>
         </div>
         <div class="test-links">
@@ -181,7 +181,7 @@ textarea{min-height:5rem;resize:vertical}
   </div>
   <div class="sub" id="pdf">
     <p class="eyebrow">Test 1</p>
-    <h3>PDF-Test</h3>
+    <h3>PDF-Textextraktion</h3>
     <p>Diese Vertraulichkeitsvereinbarung ist eine normale PDF. Jeder PDF-Reader öffnet sie, und ein Mensch liest sie, ohne etwas zu bemerken. Das Vorhaben, um das es geht, die Vertragsstrafe, die Laufzeit und zwei wirtschaftliche Kernpunkte sind geschützt: Ein Programm, das den Text aus der Datei zieht, bekommt sie nur durcheinandergewürfelt. Die Standardklauseln bleiben offen.</p>
     <p><span class="tag">Erzeugt mit INTAGIUMs eigener Bibliothek</span> <span class="tag">Erfundene Parteien und Konditionen, keine Vertragsvorlage</span></p>
   </div>
@@ -312,13 +312,13 @@ tr:last-child td{border-bottom:0}
 </style>
   <div class="sub" id="store">
     <p class="eyebrow">Test 2</p>
-    <h3>Testshop gegen Scraper</h3>
+    <h3>Web-Scraping-Test</h3>
     <p>Ein Onlineshop, wie Ihre Kunden ihn kennen, mit erfundenen Produkten. Benutzen Sie ihn wie jeden Shop: suchen, filtern, in den Warenkorb legen. Produktnamen und Beschreibungen sind gewöhnlicher Text, Suchmaschinen finden den Shop also weiterhin. Preise, Bestände, Lieferzeiten und je Produkt eine technische Angabe sind geschützt: Auf dem Bildschirm lesen sie sich normal, im Text der Seite stehen Ersatzzeichen. Eine Schrift, die mit der Seite kommt, zeichnet zu jedem Ersatzzeichen den richtigen Buchstaben.</p>
     <p><span class="tag">Demonstrationsaufbau, nicht INTAGIUMs Produktivverfahren</span> <span class="tag">Erfundener Shop und erfundene Produkte</span></p>
   </div>
   <div class="controls">
     <button type="button" id="scrape">Scraper starten</button>
-    <button type="button" class="jumpdown" id="scrape-done" hidden></button>
+    <button type="button" class="jumpdown" id="scrape-done" aria-controls="results" hidden></button>
     <button type="button" class="quiet" id="reload">Seite neu laden</button>
     <span id="stand" class="mono">Auslieferung 1 von 3</span>
     <label><input type="checkbox" id="c-mark"> Geschützten Text markieren</label>
@@ -368,7 +368,7 @@ tr:last-child td{border-bottom:0}
   </div>
   <div class="pair">
     <div class="col">
-      <h4 id="results">Was der Scraper einsammelt</h4>
+      <h4 id="results" tabindex="-1">Was der Scraper einsammelt</h4>
       <div class="tablewrap"><table>
         <thead><tr><th scope="col">Produkt</th><th scope="col">Preis</th><th scope="col">Bestand</th><th scope="col">Lieferung</th></tr></thead>
         <tbody id="scraped"><tr><td class="empty" colspan="4">Noch nichts gesammelt. Drücken Sie „Scraper starten“.</td></tr></tbody>
@@ -402,7 +402,7 @@ tr:last-child td{border-bottom:0}
   </style>
   <div class="sub" id="paper">
     <p class="eyebrow">Test 3</p>
-    <h3>Fachartikel</h3>
+    <h3>Schutz vor Plagiaten</h3>
     <p class="big">Veröffentlichen Sie Ihre Arbeit. Ohne dass sie abgeschrieben wird.</p>
     <p>Diesen Artikel kann jeder lesen. Zusammenfassung, Methode, Ergebnisse und Fazit lassen sich nicht herauskopieren oder von einem Programm abernten, und die Signatur der Autorin beweist, wer ihn geschrieben hat und dass nichts verändert wurde.</p>
     <p><span class="tag">Erzeugt mit INTAGIUMs eigener Bibliothek</span> <span class="tag">Erfundener Artikel, erfundene Autoren und Ergebnisse</span></p>
@@ -444,7 +444,7 @@ tr:last-child td{border-bottom:0}
   </details>
   <div class="sub" id="own">
     <p class="eyebrow">Selbst ausprobieren</p>
-    <h3>Mit Ihrem eigenen Text</h3>
+    <h3>Kopieren und Einfügen</h3>
     <p class="big">Fügen Sie einen Absatz ein. Versuchen Sie dann, ihn wieder herauszukopieren.</p>
     <p>Ihr Text bleibt in Ihrem Browser. Nichts wird irgendwohin gesendet.</p>
     <p><span class="tag">Demonstrationsaufbau, nicht INTAGIUMs Produktivverfahren</span></p>
@@ -548,7 +548,7 @@ tr:last-child td{border-bottom:0}
 <section id="access"><div class="wrap">
   <div class="head">
     <p class="eyebrow">Testbereich</p>
-    <h2>Signierter Zugriff</h2>
+    <h2>Dynamische PQC-Zugriffsrechte</h2>
     <p class="big">Sie verschicken ein Dokument. Jede Person kann nur die Teile öffnen, die für sie bestimmt sind.</p>
     <p>Unten sehen Sie ein und dieselbe Vertragsdatei, geöffnet mit drei verschiedenen Schlüsseln. Niemand hat drei Fassungen davon erstellt.</p>
   </div>
@@ -763,7 +763,8 @@ tr:last-child td{border-bottom:0}
   });
   $('scrape-done').addEventListener('click', function(){
     var box = $('scraped').closest('.tablewrap');
-    $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('results').focus({ preventScroll: true });
+    $('results').scrollIntoView({ block: 'start' });
     box.classList.add('flash'); setTimeout(function(){ box.classList.remove('flash'); }, 2200);
   });
   $('scrape').addEventListener('click', scrape);

@@ -68,19 +68,19 @@ button:hover,.button:hover{background:var(--brand-hover);border-color:var(--bran
       <div class="test-menu">
         <div class="test-options">
           <a href="#pdf" aria-labelledby="name-pdf" aria-describedby="hint-pdf">
-            <span id="name-pdf">PDF test</span><small id="hint-pdf">Compare protected and plain PDFs</small>
+            <span id="name-pdf">PDF extraction test</span><small id="hint-pdf">Compare text extracted from two PDFs</small>
           </a>
           <a href="#store" aria-labelledby="name-store" aria-describedby="hint-store">
-            <span id="name-store">Test store</span><small id="hint-store">Run the scraper on a sample shop</small>
+            <span id="name-store">Web scraping test</span><small id="hint-store">Run the scraper on a sample shop</small>
           </a>
           <a href="#paper" aria-labelledby="name-paper" aria-describedby="hint-paper">
-            <span id="name-paper">Research paper</span><small id="hint-paper">Check a research paper’s signature</small>
+            <span id="name-paper">Anti-plagiarism test</span><small id="hint-paper">Try copying a paper and verify its signature</small>
           </a>
           <a href="#access" aria-labelledby="name-access" aria-describedby="hint-access">
-            <span id="name-access">Signed access</span><small id="hint-access">See who can read each clause</small>
+            <span id="name-access">PQC dynamic access control</span><small id="hint-access">Change who can read or edit each clause</small>
           </a>
           <a href="#own" aria-labelledby="name-own" aria-describedby="hint-own">
-            <span id="name-own">Your text</span><small id="hint-own">Try copying your own text</small>
+            <span id="name-own">Copy and paste test</span><small id="hint-own">See what gets copied from your own text</small>
           </a>
         </div>
         <div class="test-links">
@@ -181,7 +181,7 @@ textarea{min-height:5rem;resize:vertical}
   </div>
   <div class="sub" id="pdf">
     <p class="eyebrow">Test 1</p>
-    <h3>PDF test</h3>
+    <h3>PDF extraction test</h3>
     <p>This non-disclosure agreement is a normal PDF. Every PDF reader opens it and a person reads it without noticing anything. The deal it concerns, the penalty, the term and two key commercial terms are protected: a program that takes the text out of the file gets them scrambled. The standard clauses stay open.</p>
     <p><span class="tag">Made with INTAGIUM's own library</span> <span class="tag">Invented parties and terms, not a contract template</span></p>
   </div>
@@ -312,13 +312,13 @@ tr:last-child td{border-bottom:0}
 </style>
   <div class="sub" id="store">
     <p class="eyebrow">Test 2</p>
-    <h3>Anti-scraper test store</h3>
+    <h3>Web scraping test</h3>
     <p>An online shop as your customers know it, with invented products. Use it like any shop: search, filter, add to the cart. Product names and descriptions are ordinary text, so search engines still find the shop. Prices, stock levels, delivery times and one specification per product are protected: on screen they read normally, in the text of the page they are stand-in characters. A font that ships with the page draws the right letter for each stand-in.</p>
     <p><span class="tag">Demonstration build, not INTAGIUM's production method</span> <span class="tag">Invented shop and products</span></p>
   </div>
   <div class="controls">
     <button type="button" id="scrape">Run the scraper</button>
-    <button type="button" class="jumpdown" id="scrape-done" hidden></button>
+    <button type="button" class="jumpdown" id="scrape-done" aria-controls="results" hidden></button>
     <button type="button" class="quiet" id="reload">Reload the page</button>
     <span id="stand" class="mono">Delivery 1 of 3</span>
     <label><input type="checkbox" id="c-mark"> Highlight protected text</label>
@@ -368,7 +368,7 @@ tr:last-child td{border-bottom:0}
   </div>
   <div class="pair">
     <div class="col">
-      <h4 id="results">What the scraper collects</h4>
+      <h4 id="results" tabindex="-1">What the scraper collects</h4>
       <div class="tablewrap"><table>
         <thead><tr><th scope="col">Product</th><th scope="col">Price</th><th scope="col">Stock</th><th scope="col">Delivery</th></tr></thead>
         <tbody id="scraped"><tr><td class="empty" colspan="4">Nothing collected yet. Press “Run the scraper”.</td></tr></tbody>
@@ -402,7 +402,7 @@ tr:last-child td{border-bottom:0}
   </style>
   <div class="sub" id="paper">
     <p class="eyebrow">Test 3</p>
-    <h3>Research paper</h3>
+    <h3>Anti-plagiarism test</h3>
     <p class="big">Publish your work. Keep it from being lifted.</p>
     <p>This paper can be read by anyone. Its abstract, method, results and conclusion cannot be copied out or harvested by a program, and its author's signature proves who wrote it and that nothing was changed.</p>
     <p><span class="tag">Made with INTAGIUM's own library</span> <span class="tag">Invented paper, authors and results</span></p>
@@ -444,7 +444,7 @@ tr:last-child td{border-bottom:0}
   </details>
   <div class="sub" id="own">
     <p class="eyebrow">Hands on</p>
-    <h3>Try it with your own text</h3>
+    <h3>Copy and paste test</h3>
     <p class="big">Paste a paragraph. Then try to copy it back out.</p>
     <p>Your text stays in your browser. Nothing is sent anywhere.</p>
     <p><span class="tag">Demonstration build, not INTAGIUM's production method</span></p>
@@ -548,7 +548,7 @@ tr:last-child td{border-bottom:0}
 <section id="access"><div class="wrap">
   <div class="head">
     <p class="eyebrow">Test section</p>
-    <h2>Signed access</h2>
+    <h2>PQC dynamic access control</h2>
     <p class="big">Send one document. Each person can open only the parts meant for them.</p>
     <p>Below is one and the same contract file, opened with three different keys. Nobody made three versions of it.</p>
   </div>
@@ -762,7 +762,8 @@ tr:last-child td{border-bottom:0}
   });
   $('scrape-done').addEventListener('click', function(){
     var box = $('scraped').closest('.tablewrap');
-    $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('results').focus({ preventScroll: true });
+    $('results').scrollIntoView({ block: 'start' });
     box.classList.add('flash'); setTimeout(function(){ box.classList.remove('flash'); }, 2200);
   });
   $('scrape').addEventListener('click', scrape);

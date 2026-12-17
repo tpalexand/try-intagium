@@ -73,6 +73,7 @@
   color: var(--signal);
   font: 500 .76rem/1.7 var(--mono);
 }
+.top .test-options a > span { font-weight: 700 }
 .top .test-options small {
   grid-column: 2;
   color: var(--mute);
