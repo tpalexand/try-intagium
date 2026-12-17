@@ -47,14 +47,15 @@ button:hover,.button:hover{background:var(--brand-hover);border-color:var(--bran
 .top nav a{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-decoration:none}
 .top nav a:hover{color:var(--fg)}
 .lang{display:inline-flex;border:1px solid var(--line)}
-@media (max-width:52rem){.top nav>a:not(.cta){display:none}}
+@media (max-width:52rem){.top nav>a:not(.cta):not(.main){display:none}}
+.top nav a.main{color:var(--fg)}
 .top nav a.cta{color:var(--signal);border-bottom:1px solid var(--signal)}
 .top nav .lang a{padding:.15rem .5rem;color:var(--mute)}
 .top nav .lang a[aria-current]{background:var(--fg);color:var(--ink)}
 </style>
 <div class="top"><div class="wrap">
   <a class="logo" href="#start" aria-label="INTAGIUM, zum Seitenanfang"><span class="logo-mark"></span><span class="logo-word"></span></a>
-  <nav aria-label="Abschnitte"><a href="#watermark">Virtual Watermark</a><a href="#pdf">PDF-Test</a><a href="#store">Testshop</a><a href="#paper">Fachartikel</a><a href="#own">Ihr Text</a><a href="#access">Signierter Zugriff</a><a href="#limits">Was es aufhält</a><a class="cta" href="https://www.intagium.com/contact">Gespräch vereinbaren</a><span class="lang" aria-label="Sprache"><a href="../index.html" lang="en" hreflang="en">EN</a><a href="index.html" lang="de" aria-current="true">DE</a></span></nav>
+  <nav aria-label="Abschnitte"><a href="#watermark">Virtual Watermark</a><a href="#pdf">PDF-Test</a><a href="#store">Testshop</a><a href="#paper">Fachartikel</a><a href="#own">Ihr Text</a><a href="#access">Signierter Zugriff</a><a href="#limits">Was es aufhält</a><a class="main" href="https://www.intagium.com">intagium.com ↗</a><a class="cta" href="https://www.intagium.com/contact">Gespräch vereinbaren</a><span class="lang" aria-label="Sprache"><a href="../index.html" lang="en" hreflang="en">EN</a><a href="index.html" lang="de" aria-current="true">DE</a></span></nav>
 </div></div>
 
 <style>
@@ -75,6 +76,10 @@ button:hover,.button:hover{background:var(--brand-hover);border-color:var(--bran
 @keyframes typed{0%{width:0}45%,100%{width:100%}}
 .d-arrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--signal);white-space:nowrap}
 .hero .row{margin-top:.4rem}
+.scope{max-width:64ch;font-size:.8rem}
+.onward{border:1px solid var(--line);background:var(--panel);padding:1.6rem 1.2rem;display:grid;gap:1rem}
+.onward h2{font-size:clamp(1.4rem,3.5vw,2rem)}
+.onward p{color:var(--mute);max-width:60ch}
 .jump em{font-family:var(--mono);font-style:normal;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--signal)}
 </style>
 <header class="wrap hero" id="start">
@@ -95,6 +100,7 @@ button:hover,.button:hover{background:var(--brand-hover);border-color:var(--bran
     <a href="#own"><em>Selbst ausprobieren</em><strong>Mit Ihrem eigenen Text</strong><span>Fügen Sie einen Absatz ein und erhalten Sie sofort die geschützte Fassung.</span></a>
   </div>
   <p class="row"><a class="button" href="https://www.intagium.com/contact">Gespräch vereinbaren</a><a class="button quiet" href="#limits">Was es aufhält und was nicht</a></p>
+  <p class="hint scope">Diese Testseite zeigt zwei Technologien von INTAGIUM als Beispiele: Virtual Watermark und signierten Zugriff mit Post-Quanten-Kryptografie. Das gesamte Angebot finden Sie auf <a href="https://www.intagium.com">intagium.com</a>.</p>
 </header>
 
 <style>
@@ -605,6 +611,15 @@ tr:last-child td{border-bottom:0}
     </div>
   </div>
   <p class="hint">Nebenwirkungen, die Sie einplanen sollten: Browsersuche, Übersetzungswerkzeuge und Vorleseprogramme treffen an geschützten Stellen auf die Ersatzzeichen. Schützen Sie die Werte, die es wert sind, nicht ganze Seiten.</p>
+</div></section>
+
+<section id="more"><div class="wrap">
+  <div class="onward">
+    <p class="eyebrow">Nächster Schritt</p>
+    <h2>Das waren zwei unserer Technologien. Es gibt mehr.</h2>
+    <p>Virtual Watermark und signierter Zugriff mit Post-Quanten-Kryptografie sind Beispiele aus dem Angebot von INTAGIUM. Die Hauptseite zeigt alle Produkte, wie sie zusammenarbeiten und wie Sie uns erreichen.</p>
+    <p class="row"><a class="button" href="https://www.intagium.com">Zu intagium.com</a><a class="button quiet" href="https://www.intagium.com/contact">Gespräch vereinbaren</a></p>
+  </div>
 </div></section>
 
 <footer class="foot"><div class="wrap">

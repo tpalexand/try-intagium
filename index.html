@@ -47,14 +47,15 @@ button:hover,.button:hover{background:var(--brand-hover);border-color:var(--bran
 .top nav a{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-decoration:none}
 .top nav a:hover{color:var(--fg)}
 .lang{display:inline-flex;border:1px solid var(--line)}
-@media (max-width:52rem){.top nav>a:not(.cta){display:none}}
+@media (max-width:52rem){.top nav>a:not(.cta):not(.main){display:none}}
+.top nav a.main{color:var(--fg)}
 .top nav a.cta{color:var(--signal);border-bottom:1px solid var(--signal)}
 .top nav .lang a{padding:.15rem .5rem;color:var(--mute)}
 .top nav .lang a[aria-current]{background:var(--fg);color:var(--ink)}
 </style>
 <div class="top"><div class="wrap">
   <a class="logo" href="#start" aria-label="INTAGIUM, to the top"><span class="logo-mark"></span><span class="logo-word"></span></a>
-  <nav aria-label="Sections"><a href="#watermark">Virtual Watermark</a><a href="#pdf">PDF test</a><a href="#store">Test store</a><a href="#paper">Research paper</a><a href="#own">Your text</a><a href="#access">Signed access</a><a href="#limits">What it stops</a><a class="cta" href="https://www.intagium.com/contact">Book a call</a><span class="lang" aria-label="Language"><a href="index.html" lang="en" aria-current="true">EN</a><a href="de/index.html" lang="de" hreflang="de">DE</a></span></nav>
+  <nav aria-label="Sections"><a href="#watermark">Virtual Watermark</a><a href="#pdf">PDF test</a><a href="#store">Test store</a><a href="#paper">Research paper</a><a href="#own">Your text</a><a href="#access">Signed access</a><a href="#limits">What it stops</a><a class="main" href="https://www.intagium.com">intagium.com ↗</a><a class="cta" href="https://www.intagium.com/contact">Book a call</a><span class="lang" aria-label="Language"><a href="index.html" lang="en" aria-current="true">EN</a><a href="de/index.html" lang="de" hreflang="de">DE</a></span></nav>
 </div></div>
 
 <style>
@@ -75,6 +76,10 @@ button:hover,.button:hover{background:var(--brand-hover);border-color:var(--bran
 @keyframes typed{0%{width:0}45%,100%{width:100%}}
 .d-arrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--signal);white-space:nowrap}
 .hero .row{margin-top:.4rem}
+.scope{max-width:64ch;font-size:.8rem}
+.onward{border:1px solid var(--line);background:var(--panel);padding:1.6rem 1.2rem;display:grid;gap:1rem}
+.onward h2{font-size:clamp(1.4rem,3.5vw,2rem)}
+.onward p{color:var(--mute);max-width:60ch}
 .jump em{font-family:var(--mono);font-style:normal;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--signal)}
 </style>
 <header class="wrap hero" id="start">
@@ -95,6 +100,7 @@ button:hover,.button:hover{background:var(--brand-hover);border-color:var(--bran
     <a href="#own"><em>Hands on</em><strong>Try it with your own text</strong><span>Paste a paragraph and get the protected version straight away.</span></a>
   </div>
   <p class="row"><a class="button" href="https://www.intagium.com/contact">Book a call</a><a class="button quiet" href="#limits">What it stops, and what not</a></p>
+  <p class="hint scope">This test site covers two INTAGIUM technologies as examples: Virtual Watermark and post-quantum signed access. For the full product range, visit <a href="https://www.intagium.com">intagium.com</a>.</p>
 </header>
 
 <style>
@@ -605,6 +611,15 @@ tr:last-child td{border-bottom:0}
     </div>
   </div>
   <p class="hint">Side effects to plan for: browser search, translation tools and screen readers meet the stand-in characters at protected passages. Protect the values worth protecting, not whole pages.</p>
+</div></section>
+
+<section id="more"><div class="wrap">
+  <div class="onward">
+    <p class="eyebrow">Next step</p>
+    <h2>This was two of our technologies. There is more.</h2>
+    <p>Virtual Watermark and post-quantum signed access are examples from the INTAGIUM product range. The main website shows all products, how they work together and how to reach us.</p>
+    <p class="row"><a class="button" href="https://www.intagium.com">Go to intagium.com</a><a class="button quiet" href="https://www.intagium.com/contact">Book a call</a></p>
+  </div>
 </div></section>
 
 <footer class="foot"><div class="wrap">
