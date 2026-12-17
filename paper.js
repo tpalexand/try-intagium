@@ -3,6 +3,8 @@ window.PAPER={"prot":"Moisture buﬀering of lime-hemp plaster in unheated\ntimb
 (function () {
   var P = window.PAPER, $ = function (id) { return document.getElementById(id); };
   if (!P || !$('paper')) return;
+  var DE = document.documentElement.lang === 'de', L = function (en, de) { return DE ? de : en; };
+  var WHEN = L(P.when, P.when.split('-').reverse().join('.'));
   var unhex = function (h) { var a = new Uint8Array(h.length / 2); for (var i = 0; i < a.length; i++) a[i] = parseInt(h.substr(2 * i, 2), 16); return a; };
   function tab(which) { $('pp-text').textContent = P[which]; $('pp-prot').setAttribute('aria-pressed', which === 'prot'); $('pp-plain').setAttribute('aria-pressed', which === 'plain'); }
   $('pp-prot').addEventListener('click', function () { tab('prot'); });
@@ -10,6 +12,7 @@ window.PAPER={"prot":"Moisture buﬀering of lime-hemp plaster in unheated\ntimb
   tab('prot');
   var out = $('pp-result'), original = null;
   function show(ok, text) { out.dataset.state = ok ? 'ok' : 'no'; out.textContent = text; }
+  var noFile = function () { show(false, L('The sample file could not be loaded here. On the hosted site the check runs against the real PDF.', 'Die Beispieldatei ließ sich hier nicht laden. Auf der veröffentlichten Seite läuft die Prüfung gegen die echte PDF.')); };
   async function verify(bytes) {
     var digest = Array.prototype.map.call(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
     var msg = new TextEncoder().encode(['INTAGIUM demo authorship', P.who, P.when, digest].join('|'));
@@ -18,24 +21,30 @@ window.PAPER={"prot":"Moisture buﬀering of lime-hemp plaster in unheated\ntimb
   }
   async function load() {
     if (original) return original;
-    var r = await fetch('samples/paper-protected.pdf'); if (!r.ok) throw new Error('not found');
+    var r = await fetch((window.BASE || '') + 'samples/paper-protected.pdf'); if (!r.ok) throw new Error('not found');
     original = new Uint8Array(await r.arrayBuffer()); return original;
   }
-  var ready = function () { if (window.pqc && window.crypto && crypto.subtle) return true; show(false, 'The check needs a current browser on a secure (https) page.'); return false; };
+  var ready = function () { if (window.pqc && window.crypto && crypto.subtle) return true;
+    show(false, L('The check needs a current browser on a secure (https) page.', 'Die Prüfung braucht einen aktuellen Browser auf einer sicheren Seite (https).')); return false; };
   $('pp-check').addEventListener('click', async function () {
     if (!ready()) return;
-    try { var r = await verify(await load()); show(r.ok, r.ok ? '✓ Genuine. This file is exactly the one ' + P.who + ' signed on ' + P.when + '. Checked in ' + r.ms + ' ms with ML-DSA-65.' : 'The signature does not match this file.'); }
-    catch (e) { show(false, 'The sample file could not be loaded here. On the hosted site the check runs against the real PDF.'); }
+    try { var r = await verify(await load());
+      show(r.ok, r.ok ? L('✓ Genuine. This file is exactly the one ' + P.who + ' signed on ' + WHEN + '. Checked in ' + r.ms + ' ms with ML-DSA-65.', '✓ Echt. Diese Datei ist genau die, die ' + P.who + ' am ' + WHEN + ' signiert hat. Geprüft in ' + r.ms + ' ms mit ML-DSA-65.')
+                      : L('The signature does not match this file.', 'Die Signatur passt nicht zu dieser Datei.')); }
+    catch (e) { noFile(); }
   });
   $('pp-forge').addEventListener('click', async function () {
     if (!ready()) return;
     try { var copy = (await load()).slice(); copy[Math.floor(copy.length / 2)] ^= 1; var r = await verify(copy);
-      show(r.ok, r.ok ? 'Unexpected: the changed copy passed.' : '✗ Not genuine. One single bit of the file was changed, and the signature no longer matches. A copy with a different author name or altered results fails the same way.'); }
-    catch (e) { show(false, 'The sample file could not be loaded here. On the hosted site the check runs against the real PDF.'); }
+      show(r.ok, r.ok ? L('Unexpected: the changed copy passed.', 'Unerwartet: Die geänderte Kopie hat bestanden.')
+        : L('✗ Not genuine. One single bit of the file was changed, and the signature no longer matches. A copy with a different author name or altered results fails the same way.',
+            '✗ Nicht echt. Ein einziges Bit der Datei wurde geändert, und die Signatur passt nicht mehr. Eine Kopie mit anderem Autorennamen oder geänderten Ergebnissen fällt genauso durch.')); }
+    catch (e) { noFile(); }
   });
   $('pp-file').addEventListener('change', async function (e) {
     var f = e.target.files[0]; if (!f || !ready()) return;
     var r = await verify(new Uint8Array(await f.arrayBuffer()));
-    show(r.ok, r.ok ? '✓ Genuine. “' + f.name + '” is exactly the file ' + P.who + ' signed on ' + P.when + '.' : '✗ “' + f.name + '” is not the file ' + P.who + ' signed. It is a different document or it was changed.');
+    show(r.ok, r.ok ? L('✓ Genuine. “' + f.name + '” is exactly the file ' + P.who + ' signed on ' + WHEN + '.', '✓ Echt. „' + f.name + '“ ist genau die Datei, die ' + P.who + ' am ' + WHEN + ' signiert hat.')
+                    : L('✗ “' + f.name + '” is not the file ' + P.who + ' signed. It is a different document or it was changed.', '✗ „' + f.name + '“ ist nicht die Datei, die ' + P.who + ' signiert hat. Es ist ein anderes Dokument, oder es wurde geändert.'));
   });
 })();

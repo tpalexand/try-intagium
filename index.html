@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Try INTAGIUM</title>
+<link rel="alternate" hreflang="de" href="de/index.html">
 <meta name="claude:search" content="Hands-on test page for INTAGIUM text protection. A Virtual Watermark test compares what a person reads in a protected PDF with what a program extracts from the file. A test store with invented products lets you run a scraper, reload the page for new stand-in characters, search and paste copied text. Angular black, white and dark green interface. Also: anti-scraping demo, try page, product demo.">
 <style>
 /* Plan: INTAGIUM brand tokens from the test platform. Sticky top bar, one reading column, tests in two columns from 60rem. Square edges. Paper (PDF, store) stays white in both themes. */
@@ -45,10 +46,13 @@ button:hover,.button:hover{background:var(--brand-hover);border-color:var(--bran
 .top nav{display:flex;gap:1.25rem;flex-wrap:wrap}
 .top nav a{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-decoration:none}
 .top nav a:hover{color:var(--fg)}
+.lang{display:inline-flex;border:1px solid var(--line)}
+.top nav .lang a{padding:.15rem .5rem;color:var(--mute)}
+.top nav .lang a[aria-current]{background:var(--fg);color:var(--ink)}
 </style>
 <div class="top"><div class="wrap">
   <a class="logo" href="#start" aria-label="INTAGIUM, to the top"><span class="logo-mark"></span><span class="logo-word"></span></a>
-  <nav aria-label="Sections"><a href="#watermark">Virtual Watermark</a><a href="#pdf">PDF test</a><a href="#store">Test store</a><a href="#paper">Research paper</a><a href="#access">Signed access</a><a href="#limits">What it stops</a></nav>
+  <nav aria-label="Sections"><a href="#watermark">Virtual Watermark</a><a href="#pdf">PDF test</a><a href="#store">Test store</a><a href="#paper">Research paper</a><a href="#access">Signed access</a><a href="#limits">What it stops</a><span class="lang" aria-label="Language"><a href="index.html" lang="en" aria-current="true">EN</a><a href="de/index.html" lang="de" hreflang="de">DE</a></span></nav>
 </div></div>
 
 <style>
@@ -516,7 +520,7 @@ tr:last-child td{border-bottom:0}
   <div class="head">
     <p class="eyebrow">Straight answers</p>
     <h2>What it stops, and what it does not</h2>
-    <p>The two tests above show one layer on its own: basic scraper protection, built to demonstrate the principle. On its own it raises the cost of collecting your content automatically. It is not encryption, and it does not stop someone who invests enough effort.</p>
+    <p>The tests above show one layer on its own: basic scraper protection, built to demonstrate the principle. On its own it raises the cost of collecting your content automatically. It is not encryption, and it does not stop someone who invests enough effort.</p>
   </div>
   <div class="tablewrap"><table>
     <thead><tr><th scope="col">Attempt</th><th scope="col">What happens</th><th scope="col">Result</th></tr></thead>
@@ -554,6 +558,7 @@ tr:last-child td{border-bottom:0}
 (function(){
   var D = {"lief":[{"f":"s2a9b85f6","t":["nbmd2#","SLW aJ YDfwH","TZ=z^ Kl O Uf~HKle AQ0Y","gNVyKJR xvcC _v Odk Gf p@o FP","nOb@75","mp Kl 3GhwH","Tu4zY =J p Uh~H4JR AV0Y","_V43Nr xVcNX 2 *i1q Zh1C3","nSSdmI","8J1t 7 yNxD","TZ=z3 =l Lk Uf~H4Ee Av0Y","_Q43Nr xvcNX 2 *h1G ZiyN^","nbS@W#","52 aJ ^GfwH","gZ4z^ aJ m Ui~HKEe Av03","jyQq xvwCX L2 66 qu4cH","nkkdpI","LoL =l 3Dhw`","gZ=s^ =l O Ui~H4Ee rQ03","j1vG xVwNX kI P6 GZ4c`","nk@p5","WBo#I =l ^GhcH","guasY DhrQ0","W P6X j9M ciPz1aVJG R~vrN","nodm5","bBbSI aE Yqfw`","gu4zY DhrV0","W PPX j9M wf6zyKvlD e~vrN","nL@25","8l1t WS 1CxD","Tuas3 KJ k Ui~`aER rV0Y","o PPB 7I TZh~N M"],"schrift":8576,"text":492},{"f":"sc348a17c","t":["_OuUeD","qOA FE kxsd^","SnFpJ lK 4 r8R^lLm @9`k","#*=ClKa 7=v* P9 4UM Qs ZX4 gc","_6VXyY","uZ lK JQ8d^","Snjpk FL Z rsR^FEm @9`J","P=FJ*@ 79vbo e f5CQ tsCb~","_qqUuD","BKC` y Wb7x","#nHpk HK OM rsRhjEm z9`J","P9H~bz 7=v*o e fsCQ tsCbk","_OqXAT","Ye HE ~Qsdh","Snjw~ FE u rsRhFEa @9`~","GW=I 72d*i Oe 33 QtHvh","_AMUZD","V4V jL ~Isd^","#tlw~ jK 4 rsRhFEm z=`k","GC=I 72dbi MD cc QnHvh","_MUZY","Mi4DD lE ~I5d^","Snlp~ x8z21","A 33o GN0 v5cwCF9KI mR9@b","_6XuY","VoOqT lE Jx8dh","#nHpJ I5z=`","M c3o GN0 d5cpCF2LI mR=@b","_VXeY","BKC1 Mq Wb7I","#tHwJ HL A rsRhjKa z9`~","6 33o yT #n5Rb 0"],"schrift":8544,"text":492},{"f":"s8add2b6e","t":["gEW=Vx","4El 2b a7h95","T*1za `j _ UABQ`jy fILa","TJIn`jc uDGd pR _ir 7Y C=_ o3","gwEiqM","WC 1j eHAG5","TN18e 16 C UYBQ1by ~IL@","pR2ad~ uD9dX V mAn7 NYnJ@","g44iWt","PbnO q ^duZ","TN28a `b vr UYBQ#jy ~IO@","pR1aJf uI9JK V mA^H NA^J@","gE4=lx","MV 1b @7YG5","TN18e 26 W UABQ`by ~ROe","SnD7 uR9dK EV 3s Z*`9Q","grriCt","vwv 26 @7Y9Q","F*18a 26 _ UhBQ#6c fRLa","S^DZ uIGJK rx 33 HN`9Q","gl=CM","rK_tt `b @7hG5","TN1za ZY~DO","l 3sX S0k GA3zn`Ib7 yBI~J","gwiWM","vXv4x 1j e7YG5","F*`za ZA~DL","r 3sX S0k Ghsz^`Dj7 cBRfd","gE=VM","Pb^L r4 nduH","F*#8@ 2b l UABQ`6y ~DOe","_ s3K qt T*ABd k"],"schrift":8520,"text":492}],"klar":509,"wm":{"prot":"Mutual Non-Disclosure Agreement\nbetween Nordkant Fittings GmbH, Hafenstrasse 12, 24103 Kiel (Nordkant) and Albrecht\nAnlagenbau AG, Werkweg 4, 01067 Dresden (Albrecht), together the Parties. Both companies\nare invented for this demonstration.\n1. Purpose\nThe Parties intend to exchange conﬁdential information in order to evaluate \n.\n2. Conﬁdentiality\nEach Party shall keep the other Party's conﬁdential information secret, use it for the Purpose\nonly and disclose it only to employees and advisers who need to know it and are bound by\nequivalent obligations.\n3. Term\nThis Agreement enters into force on signature. The obligations under clause 2 continue for \n.\n4. Contractual penalty\nFor each culpable breach of clause 2 the breaching Party shall pay the other Party a\ncontractual penalty of \n. Claims for further\ndamages remain unaﬀected.\n5. Key terms\nTerm\nAgreed\nIndicative purchase price\nExclusivity\nGoverning law\nGerman law\nPlace of jurisdiction\nDresden\nSigned for both Parties by their authorised representatives.\nm\nW\nthFCtea BaPSJcoEqtwuNgisDgkdiJteidIRoRnhc FVoNfB\nZtdRhI Zde AgqlREbVZErByem\nYchNDGtFvOPuQaflPSRvFDe hkbuIdwsI iJKhjnecSsJSPsHbXyzyr tNUojHrdxUedrkCaKAnkYQft,TypjTrGyVEojblpgeLcPtkpnrmVnam\nva Oep BKf fm\norQem\nen iowvrXanCZnO\ngafim\nikvl teZ\nyivIeZVaWhrRsTg fKafVvFtum\nekrDadtvPHheqg rBeEnHJdI qoQfyXtjhSQm\ne zrnm\nehFgf oar YLtjFiUnaQtRilzowoJnRXsv\nnEdXUx Rjp 2sH5jeq0WKx,0CbxA00RY,noidZan nwtobStVePaRylt NanW\nof m\nYF poOLrQem\nWjtlvhOhBaAxn PVEM\nuUlR 1zvvi,N5Yip0nC0,zo0XVKT00W\ne\nicEXUGROp M\ny1BM\n8.m\ntaD4 m\nDu ihXNqlltXsM\nioipqW\nnt,ZsJsbut bgbdjaheMcoGYpt DtoTZ xNdrxueuj edhKiRlxUXingpGeCI EnCTcseW\na\niublnW\natjJilYJky31PMYM\nwW\nHajPrNcThZI 2eoN0OM\n2i t7C","plain":"Mutual Non-Disclosure Agreement\nbetween Nordkant Fittings GmbH, Hafenstrasse 12, 24103 Kiel (Nordkant) and Albrecht\nAnlagenbau AG, Werkweg 4, 01067 Dresden (Albrecht), together the Parties. Both companies\nare invented for this demonstration.\n1. Purpose\nThe Parties intend to exchange conﬁdential information in order to evaluate the acquisition of\nthe Albrecht valve business by Nordkant, project name Kormoran.\n2. Conﬁdentiality\nEach Party shall keep the other Party's conﬁdential information secret, use it for the Purpose\nonly and disclose it only to employees and advisers who need to know it and are bound by\nequivalent obligations.\n3. Term\nThis Agreement enters into force on signature. The obligations under clause 2 continue for\nﬁve years after the end of the negotiations.\n4. Contractual penalty\nFor each culpable breach of clause 2 the breaching Party shall pay the other Party a\ncontractual penalty of EUR 250,000, in total no more than EUR 1,500,000. Claims for further\ndamages remain unaﬀected.\n5. Key terms\nTerm\nAgreed\nIndicative purchase price\nEUR 18.4 million, subject to due diligence\nExclusivity\nuntil 31 March 2027\nGoverning law\nGerman law\nPlace of jurisdiction\nDresden\nSigned for both Parties by their authorised representatives.","kb":73,"kbplain":99,"name":"INTAGIUM-Verfahren (intagium-ai-export, über intagium-kern-aufruf 0.2.0)","weg":"seite"}};
   var $ = function(id){ return document.getElementById(id); };
+  var DE = document.documentElement.lang === 'de', L = function(en, de){ return DE ? de : en; };
   var shop = $('shop'), spans = Array.prototype.slice.call(shop.querySelectorAll('.v')), n = 0;
   var kb = function(b){ return b < 1000 ? b + ' B' : (b / 1000).toFixed(1) + ' kB'; };
 
@@ -565,7 +570,7 @@ tr:last-child td{border-bottom:0}
   }
   $('t-prot').addEventListener('click', function(){ tab('prot'); });
   $('t-plain').addEventListener('click', function(){ tab('plain'); });
-  $('wm-size').textContent = 'Protected: ' + D.wm.kb + ' kB. Unprotected: ' + D.wm.kbplain + ' kB. One page.';
+  $('wm-size').textContent = L('Protected: ' + D.wm.kb + ' kB. Unprotected: ' + D.wm.kbplain + ' kB. One page.', 'Geschützt: ' + D.wm.kb + ' kB. Ungeschützt: ' + D.wm.kbplain + ' kB. Eine Seite.');
   tab('prot');
 
   // Test 2
@@ -576,23 +581,23 @@ tr:last-child td{border-bottom:0}
     });
     var body = $('scraped'); body.textContent = '';
     rows.forEach(function(r){ var tr = document.createElement('tr'); r.forEach(function(c){ var td = document.createElement('td'); td.textContent = c; tr.appendChild(td); }); body.appendChild(tr); });
-    $('scrape-note').textContent = 'Collected ' + rows.length + ' products from delivery ' + (n + 1) + '. The names are usable. Prices, stock and delivery times are not.';
+    $('scrape-note').textContent = L('Collected ' + rows.length + ' products from delivery ' + (n + 1) + '. The names are usable. Prices, stock and delivery times are not.', rows.length + ' Produkte aus Auslieferung ' + (n + 1) + ' gesammelt. Die Namen sind brauchbar. Preise, Bestand und Lieferzeiten nicht.');
   }
   function search(){
     var q = $('q').value.trim().toLowerCase(), r = $('hits');
-    if (q.length < 2) { r.dataset.state = ''; r.textContent = 'Nothing searched yet.'; return; }
+    if (q.length < 2) { r.dataset.state = ''; r.textContent = L('Nothing searched yet.', 'Noch nichts gesucht.'); return; }
     var text = shop.textContent.replace(/ /g, ' ').toLowerCase(), k = 0, i = -1;
     while ((i = text.indexOf(q, i + 1)) !== -1) k++;
     r.dataset.state = k ? 'open' : 'closed';
-    r.textContent = k ? k + (k === 1 ? ' match' : ' matches') + ' in the page text. This is open text, a program finds it.'
-                      : '0 matches in the page text. If you can read it in the shop, it is protected: a program does not find it.';
+    r.textContent = k ? k + L((k === 1 ? ' match' : ' matches') + ' in the page text. This is open text, a program finds it.', ' Treffer im Seitentext. Das ist offener Text, ein Programm findet ihn.')
+                      : L('0 matches in the page text. If you can read it in the shop, it is protected: a program does not find it.', '0 Treffer im Seitentext. Wenn Sie es im Shop lesen können, ist es geschützt: Ein Programm findet es nicht.');
   }
   function show(){
     var d = D.lief[n];
     shop.style.setProperty('--vf', '"' + d.f + '"');
     spans.forEach(function(s, i){ s.textContent = d.t[i]; });
-    $('stand').textContent = 'Delivery ' + (n + 1) + ' of ' + D.lief.length;
-    $('sizes').textContent = 'Cost of the protection on this page: protected text ' + d.text + ' B (plain: ' + D.klar + ' B), font ' + kb(d.schrift) + '.';
+    $('stand').textContent = L('Delivery ', 'Auslieferung ') + (n + 1) + L(' of ', ' von ') + D.lief.length;
+    $('sizes').textContent = L('Cost of the protection on this page: protected text ' + d.text + ' B (plain: ' + D.klar + ' B), font ' + kb(d.schrift) + '.', 'Kosten des Schutzes auf dieser Seite: geschützter Text ' + d.text + ' B (Klartext: ' + D.klar + ' B), Schrift ' + kb(d.schrift) + '.');
     search();
   }
 
