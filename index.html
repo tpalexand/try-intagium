@@ -191,6 +191,9 @@ textarea{min-height:5rem;resize:vertical}
 .controls label{font-size:.9rem;display:inline-flex;align-items:center;gap:.4rem;cursor:pointer}
 .controls input[type=checkbox]{accent-color:var(--brand);width:1rem;height:1rem;margin:0}
 #stand{font-size:.75rem;color:var(--mute)}
+.jumpdown{background:transparent;color:var(--signal);border-color:var(--signal);text-transform:none;letter-spacing:0;font-size:.85rem}
+.jumpdown:hover{background:var(--signal);color:var(--ink);border-color:var(--signal)}
+.tablewrap.flash{outline:3px solid var(--signal);outline-offset:3px}
 /* The shop is somebody else's site: its own palette, the same in both themes */
 .browser{border:1px solid var(--line);background:#dfe3e8}
 .chrome{display:flex;align-items:center;gap:.6rem;padding:.5rem .75rem}
@@ -277,6 +280,7 @@ tr:last-child td{border-bottom:0}
   </div>
   <div class="controls">
     <button type="button" id="scrape">Run the scraper</button>
+    <button type="button" class="jumpdown" id="scrape-done" hidden></button>
     <button type="button" class="quiet" id="reload">Reload the page</button>
     <span id="stand" class="mono">Delivery 1 of 3</span>
     <label><input type="checkbox" id="c-mark"> Highlight protected text</label>
@@ -326,7 +330,7 @@ tr:last-child td{border-bottom:0}
   </div>
   <div class="pair">
     <div class="col">
-      <h4>What the scraper collects</h4>
+      <h4 id="results">What the scraper collects</h4>
       <div class="tablewrap"><table>
         <thead><tr><th scope="col">Product</th><th scope="col">Price</th><th scope="col">Stock</th><th scope="col">Delivery</th></tr></thead>
         <tbody id="scraped"><tr><td class="empty" colspan="4">Nothing collected yet. Press “Run the scraper”.</td></tr></tbody>
@@ -660,6 +664,8 @@ tr:last-child td{border-bottom:0}
     });
     var body = $('scraped'); body.textContent = '';
     rows.forEach(function(r){ var tr = document.createElement('tr'); r.forEach(function(c){ var td = document.createElement('td'); td.textContent = c; tr.appendChild(td); }); body.appendChild(tr); });
+    var done = $('scrape-done'); done.hidden = false;
+    done.textContent = L('✓ Done: ' + rows.length + ' products collected. Show the results ↓', '✓ Fertig: ' + rows.length + ' Produkte gesammelt. Ergebnisse zeigen ↓');
     $('scrape-note').textContent = L('Collected ' + rows.length + ' products from delivery ' + (n + 1) + '. The names are usable. Prices, stock and delivery times are not.', rows.length + ' Produkte aus Auslieferung ' + (n + 1) + ' gesammelt. Die Namen sind brauchbar. Preise, Bestand und Lieferzeiten nicht.');
   }
   function search(){
@@ -715,6 +721,11 @@ tr:last-child td{border-bottom:0}
       try { navigator.clipboard.writeText(url).then(function(){ done(L('Copied', 'Kopiert')); }, function(){ done('#' + id); }); } catch (e) { done('#' + id); }
     });
     h.appendChild(b);
+  });
+  $('scrape-done').addEventListener('click', function(){
+    var box = $('scraped').closest('.tablewrap');
+    $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    box.classList.add('flash'); setTimeout(function(){ box.classList.remove('flash'); }, 2200);
   });
   $('scrape').addEventListener('click', scrape);
   $('reload').addEventListener('click', function(){ n = (n + 1) % D.lief.length; show(); if ($('scraped').querySelector('td:not(.empty)')) scrape(); });
