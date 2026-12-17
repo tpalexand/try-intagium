@@ -43,10 +43,10 @@
     return a;
   }
 
-  // Return straight to the existing five choices, particularly on small screens.
+  // Return straight to all tests, particularly on small screens.
   const choices = home.querySelector('.jump');
   choices.id = 'tests';
-  for (const start of new Set([...topics.values(), byId('access'), byId('limits'), byId('more')])) {
+  for (const start of new Set([...topics.values(), byId('access'), byId('captcha'), byId('limits'), byId('more')])) {
     start.querySelector('.eyebrow').append(link('tests', de ? '← Alle Tests' : '← All tests'));
   }
   const tests = document.createElement('nav');

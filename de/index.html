@@ -35,6 +35,9 @@ button:hover,.button:hover{background:var(--brand-hover);border-color:var(--bran
 [hidden]{display:none!important}
 </style>
 <script defer src="../navigation.js"></script>
+<script defer src="../captcha-font.js"></script>
+<script defer src="../captcha.js"></script>
+<link rel="stylesheet" href="../captcha.css">
 <link rel="stylesheet" href="../menu.css">
 </head>
 <body>
@@ -82,6 +85,9 @@ button:hover,.button:hover{background:var(--brand-hover);border-color:var(--bran
           <a href="#own" aria-labelledby="name-own" aria-describedby="hint-own">
             <span id="name-own">Mit eigenem Text testen</span><small id="hint-own">Sehen Sie, wie INTAGIUM Ihre Inhalte vor dem Kopieren schützt.</small>
           </a>
+          <a href="#captcha" aria-labelledby="name-captcha" aria-describedby="hint-captcha">
+            <span id="name-captcha">CAPTCHA</span><small id="hint-captcha">Einen wechselnden Code lesen und prüfen</small>
+          </a>
         </div>
         <div class="test-links">
           <a href="#tests">Alle Tests</a>
@@ -100,7 +106,9 @@ button:hover,.button:hover{background:var(--brand-hover);border-color:var(--bran
 .hero{padding-top:3.5rem;padding-bottom:3rem;display:grid;gap:1.1rem}
 .hero h1{font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.05;max-width:18ch}
 .lead{color:var(--mute);max-width:60ch;font-size:1.1rem}
-.jump{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));margin-top:1rem}
+.hero .jump-title{font-size:clamp(1rem,.9rem + .4vw,1.125rem);font-weight:500;letter-spacing:.08em;color:var(--signal)}
+.jump{scroll-margin-top:5rem;display:grid;gap:1px;background:var(--line);border:1px solid var(--line);grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));margin-top:1rem}
+@media (min-width:42rem){.jump{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .jump a{background:var(--ink);padding:1.25rem 1rem;display:grid;gap:.4rem;text-decoration:none;color:var(--fg)}
 .jump a:hover{background:var(--panel)}
 .jump strong{font-weight:500;font-size:1.15rem}
@@ -129,16 +137,17 @@ button:hover,.button:hover{background:var(--brand-hover);border-color:var(--bran
     <div class="d-arrow" aria-hidden="true">kopieren → einfügen</div>
     <div><em>Was ankommt</em><p class="d-out"><span>xq ezSaiYefsR huTY: rje WGdT,qtN hxe xeuTe.</span></p></div>
   </div>
-  <p class="eyebrow">Beginnen Sie bei dem, was Sie tun</p>
+  <h2 class="eyebrow jump-title">Beginnen Sie bei dem, was Sie tun</h2>
   <div class="jump">
     <a href="#pdf"><em>Recht und Verträge</em><strong>Ein Vertrag, den niemand herauskopiert</strong><span>Lesen Sie eine Vertraulichkeitsvereinbarung ganz normal, kopieren Sie dann die Vertragsstrafe und sehen Sie, was ankommt.</span></a>
     <a href="#store"><em>Onlinehandel und Portale</em><strong>Ein Shop, den Scraper nicht ausspähen</strong><span>Preise und Bestände stehen auf dem Bildschirm, aber nicht im Text der Seite. Lassen Sie einen Scraper darauf los.</span></a>
     <a href="#paper"><em>Forschung und Verlage</em><strong>Ein Artikel, vor Plagiaten geschützt</strong><span>Veröffentlicht und lesbar, nicht kopierbar und von der Autorin signiert.</span></a>
     <a href="#access"><em>Jedes Team, das Dokumente teilt</em><strong>Eine Datei, verschiedene Augen</strong><span>Sie verschicken ein Dokument. Jede Person öffnet nur die Teile, die für sie bestimmt sind.</span></a>
     <a href="#own"><em>Selbst ausprobieren</em><strong>Mit Ihrem eigenen Text</strong><span>Fügen Sie einen Absatz ein und erhalten Sie sofort die geschützte Fassung.</span></a>
+    <a href="#captcha"><em>CAPTCHA</em><strong>Können Sie den Code lesen?</strong><span>Beobachten Sie den Wechsel und geben Sie die zehn Buchstaben ein, die immer wieder erscheinen.</span></a>
   </div>
   <p class="row"><a class="button" href="https://www.intagium.com/contact">Gespräch vereinbaren</a><a class="button quiet" href="#limits">Was es aufhält und was nicht</a></p>
-  <p class="hint scope">Diese Testseite zeigt zwei Technologien von INTAGIUM als Beispiele: Virtual Watermark und signierten Zugriff mit Post-Quanten-Kryptografie. Das gesamte Angebot finden Sie auf <a href="https://www.intagium.com">intagium.com</a>.</p>
+  <p class="hint scope">Hier können Sie Virtual Watermark, signierten Zugriff mit Post-Quanten-Kryptografie und CAPTCHA ausprobieren. Das gesamte Angebot finden Sie auf <a href="https://www.intagium.com">intagium.com</a>.</p>
 </header>
 
 <style>
@@ -609,6 +618,42 @@ tr:last-child td{border-bottom:0}
   </div>
 </div></section>
 
+<section id="captcha" hidden><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">Test 6</p>
+    <h2>CAPTCHA</h2>
+    <p>Geben Sie für jede Stelle den Buchstaben ein, den Sie am häufigsten sehen.</p>
+  </div>
+  <div class="pair">
+    <div class="col">
+      <div class="row captcha-bar">
+        <p id="captcha-state" class="eyebrow">Live-Code</p>
+        <button type="button" class="quiet" id="captcha-motion" aria-controls="captcha-display">Anhalten</button>
+      </div>
+      <div id="captcha-display" aria-hidden="true" dir="ltr"></div>
+    </div>
+    <form class="col" id="captcha-form" autocomplete="off" novalidate>
+      <h4><label for="captcha-answer">Ihre Eingabe</label></h4>
+      <input id="captcha-answer" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" required
+        aria-describedby="captcha-hint captcha-result" placeholder="10 Buchstaben eingeben">
+      <p class="hint" id="captcha-hint">Groß- und Kleinschreibung beachten. Das Leerzeichen ist optional.</p>
+      <div class="row">
+        <button type="submit" id="captcha-verify">Prüfen</button>
+        <button type="button" class="quiet" id="captcha-new">Neuer Code</button>
+      </div>
+      <p id="captcha-result" role="status" aria-atomic="true"></p>
+    </form>
+  </div>
+  <details class="deep">
+    <summary><span>So funktioniert das CAPTCHA</span><small>Ihr Browser erstellt und prüft den Code in dieser Demo.</small></summary>
+    <div class="head">
+      <p>Der Code bleibt während der Eingabe gleich. Jede Stelle hat sechs Ebenen. Bei jeder Aktualisierung wechselt der richtige Buchstabe die Ebene. Die übrigen fünf Ebenen erhalten neue Zufallsbuchstaben. An jeder Stelle sehen Sie in 70 % der Fälle den richtigen Buchstaben und in 30 % der Fälle einen der anderen.</p>
+      <p>Für jeden Code erstellt Ihr Browser eine eigene Schrift. Sie sehen Buchstaben, beim Kopieren erhalten Sie jedoch Zeichen aus dem privaten Unicode-Bereich. Die Zuordnung lässt sich im Browser untersuchen.</p>
+      <p>Die Demo prüft nur die Eingabe. Sie kann weder feststellen, wer den Code eingegeben hat, noch Zugriff gewähren.</p>
+    </div>
+  </details>
+</div></section>
+
 <style>
 .pill{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;padding:.2rem .5rem;border:1px solid var(--mute);color:var(--mute);display:inline-block}
 .pill.ok{border-color:var(--signal);color:var(--signal)}
@@ -658,8 +703,8 @@ tr:last-child td{border-bottom:0}
 <section id="more"><div class="wrap">
   <div class="onward">
     <p class="eyebrow">Nächster Schritt</p>
-    <h2>Das waren zwei unserer Technologien. Es gibt mehr.</h2>
-    <p>Virtual Watermark und signierter Zugriff mit Post-Quanten-Kryptografie sind Beispiele aus dem Angebot von INTAGIUM. Die Hauptseite zeigt alle Produkte, wie sie zusammenarbeiten und wie Sie uns erreichen.</p>
+    <h2>Mehr von INTAGIUM entdecken</h2>
+    <p>Virtual Watermark, signierter Zugriff mit Post-Quanten-Kryptografie und CAPTCHA sind Beispiele aus dem Angebot von INTAGIUM. Die Hauptseite zeigt alle Produkte, wie sie zusammenarbeiten und wie Sie uns erreichen.</p>
     <p class="row"><a class="button" href="https://www.intagium.com">Zu intagium.com</a><a class="button quiet" href="https://www.intagium.com/contact">Gespräch vereinbaren</a></p>
   </div>
 </div></section>
@@ -752,7 +797,7 @@ tr:last-child td{border-bottom:0}
     $('cart').textContent = cart; b.textContent = 'Added ✓'; setTimeout(function(){ b.textContent = 'Add to cart'; }, 1200);
   });
   filter();
-  document.querySelectorAll('.sub[id] h3, #access .head h2').forEach(function(h){
+  document.querySelectorAll('.sub[id] h3, #access .head h2, #captcha .head h2').forEach(function(h){
     var id = (h.closest('.sub') || h.closest('section')).id, b = document.createElement('button');
     b.type = 'button'; b.className = 'quiet linkbtn'; b.textContent = L('Copy link', 'Link kopieren');
     b.addEventListener('click', function(){

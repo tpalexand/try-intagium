@@ -1,0 +1,38 @@
+/* The shared test layout, buttons and typefaces come from the page. */
+#captcha .captcha-bar { justify-content: space-between }
+#captcha-state { color: var(--signal) }
+#captcha-motion { padding: .3rem .65rem; font-size: .7rem }
+#captcha-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: inline-size;
+  aspect-ratio: 600 / 144;
+  min-height: 6rem;
+  width: 100%;
+  border: 1px solid var(--line);
+  color: var(--signal);
+  font-family: var(--mono);
+  line-height: 1;
+  -webkit-user-select: all;
+  user-select: all;
+}
+#captcha-display span {
+  width: 7.7%;
+  text-align: center;
+  font-size: clamp(1.25rem, 8vw, 3rem);
+  font-size: min(8.5cqw, 3.5rem);
+}
+#captcha-display span:nth-child(6) { margin-left: 4% }
+#captcha-answer { font-size: 1rem; letter-spacing: .06em }
+#captcha-answer::placeholder { letter-spacing: normal }
+#captcha-result { font-size: .95rem; color: var(--signal) }
+#captcha-result:empty { display: none }
+#captcha-answer[aria-invalid="true"] { border-color: var(--threat) }
+#captcha-answer[aria-invalid="true"] ~ #captcha-result { color: var(--threat) }
+#captcha button:disabled { opacity: .55; cursor: default }
+
+@media (max-width: 59.99rem) and (max-height: 46rem) {
+  #captcha { padding-top: 1.75rem }
+  #captcha > .wrap, #captcha .pair { row-gap: 1rem }
+}
